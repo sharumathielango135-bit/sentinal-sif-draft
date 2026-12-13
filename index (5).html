@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081522">
+<meta name="description" content="SentinelSIF — AI/NLP-powered, explainable detection and prioritization of Serious Injury and Fatality precursors in safety reports.">
+<title>SentinelSIF | Safety Intelligence, Before the Incident</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081522;--bg2:#0c1d2d;--panel:#10263a;--panel2:#132d43;--gold:#d8b56d;--gold2:#f0d99d;--ink:#eef3f5;--muted:#a7b6c2;--line:rgba(216,181,109,.22);--teal:#76c9bd;--red:#e58b83;--blue:#8db9e8;--shadow:0 24px 70px rgba(0,0,0,.28);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}.serif{font-family:"Playfair Display",serif}.eyebrow{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.section{padding:104px 0;border-top:1px solid rgba(255,255,255,.055)}.section-head{max-width:760px;margin-bottom:48px}.section-head h2{font:600 clamp(2.2rem,4vw,3.5rem)/1.12 "Playfair Display",serif;margin:13px 0 18px;letter-spacing:-.025em}.section-head p{color:var(--muted);font-size:1.04rem;margin:0}.gold{color:var(--gold2)}.muted{color:var(--muted)}.small{font-size:.84rem;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:7px 12px;border-radius:99px;color:var(--gold2);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(216,181,109,.06)}.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal)}
+/* navigation */.nav{height:78px;position:fixed;inset:0 0 auto;z-index:50;background:rgba(8,21,34,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.08em}.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font:700 1.15rem "Playfair Display",serif;transform:rotate(-4deg)}.brand small{display:block;color:var(--muted);font-size:.58rem;letter-spacing:.2em;font-weight:500}.nav-links{display:flex;align-items:center;gap:23px;font-size:.8rem;color:#c4d0d8}.nav-links a:hover{color:var(--gold2)}.nav-cta{border:1px solid var(--gold);padding:9px 15px;border-radius:7px;color:var(--gold2)}.menu-btn{display:none;background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+/* hero */.hero{min-height:760px;padding:158px 0 90px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,rgba(42,92,111,.25),transparent 38%),radial-gradient(ellipse at 10% 80%,rgba(151,115,52,.10),transparent 35%),linear-gradient(130deg,#081522 20%,#0b1d2c 65%,#10283a)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,black,transparent 90%);pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:62px;align-items:center}.hero h1{font:600 clamp(3.4rem,7vw,6.3rem)/.99 "Playfair Display",serif;letter-spacing:-.045em;margin:24px 0}.hero h1 span{color:var(--gold2);display:block}.hero-lead{font-size:1.13rem;color:#c0ccd3;max-width:650px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin:32px 0 25px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;border-radius:8px;font-weight:700;font-size:.87rem;transition:.25s;cursor:pointer}.btn-primary{background:linear-gradient(135deg,#e7cc8d,#c39a4f);color:#14202a;box-shadow:0 10px 30px rgba(216,181,109,.18)}.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(216,181,109,.25)}.btn-outline{border:1px solid rgba(255,255,255,.2);color:var(--ink)}.btn-outline:hover{border-color:var(--gold);color:var(--gold2)}.hero-note{font-size:.78rem;color:#8fa1ae}.hero-visual{position:relative;min-height:440px;display:grid;place-items:center}.orb{width:min(390px,90%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(216,181,109,.42);display:grid;place-items:center;position:relative;background:radial-gradient(circle,rgba(42,94,112,.38),rgba(11,28,43,.1) 62%,transparent 70%);box-shadow:inset 0 0 65px rgba(216,181,109,.07),0 0 100px rgba(67,133,151,.08)}.orb:before,.orb:after{content:"";position:absolute;inset:9%;border:1px dashed rgba(216,181,109,.28);border-radius:50%;animation:spin 38s linear infinite}.orb:after{inset:-8%;border-color:rgba(118,201,189,.18);animation-direction:reverse;animation-duration:52s}.orb-core{text-align:center;z-index:2}.shield{width:94px;height:110px;margin:0 auto 18px;border:1px solid var(--gold);clip-path:polygon(50% 0,94% 16%,88% 68%,50% 100%,12% 68%,6% 16%);display:grid;place-items:center;background:linear-gradient(145deg,rgba(216,181,109,.22),rgba(118,201,189,.07));color:var(--gold2);font-size:2.5rem}.orb-core strong{display:block;font:600 1.5rem "Playfair Display",serif}.orb-core small{color:var(--muted);letter-spacing:.15em;text-transform:uppercase;font-size:.65rem}.float-card{position:absolute;background:rgba(16,38,58,.94);border:1px solid var(--line);padding:13px 15px;border-radius:12px;box-shadow:var(--shadow);font-size:.78rem;backdrop-filter:blur(10px)}.float-card b{display:block;color:var(--gold2);font-size:.9rem}.fc1{top:9%;right:-2%}.fc2{bottom:10%;left:-2%}.fc3{bottom:0;right:9%}@keyframes spin{to{transform:rotate(360deg)}}
+.hero-bottom{position:relative;margin-top:60px;padding-top:27px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;color:#a9b7c1;font-size:.8rem}.hero-bottom strong{color:var(--gold2);font-weight:600}
+/* metric strip */.metric-strip{background:#0d2030;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.metric{padding:12px 18px;border-right:1px solid rgba(255,255,255,.09)}.metric:last-child{border:0}.metric strong{font:600 2.25rem "Playfair Display",serif;color:var(--gold2);display:block;line-height:1.1}.metric span{font-size:.78rem;color:var(--muted)}
+/* cards */.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(19,45,67,.94),rgba(13,32,48,.94));border:1px solid rgba(255,255,255,.075);border-radius:var(--radius);padding:26px;box-shadow:0 14px 45px rgba(0,0,0,.12)}.card h3{font:600 1.35rem "Playfair Display",serif;margin:10px 0}.card p{color:var(--muted);font-size:.91rem;margin:0}.iconbox{width:43px;height:43px;border:1px solid var(--line);border-radius:13px;display:grid;place-items:center;color:var(--gold2);font-size:1.2rem;background:rgba(216,181,109,.06)}.card-tag{color:var(--gold);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.problem-callout{margin-top:24px;border-left:3px solid var(--gold);padding:18px 22px;background:rgba(216,181,109,.055);color:#d4dde2;border-radius:0 12px 12px 0}.problem-callout strong{color:var(--gold2)}
+/* process */.process{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:steps}.step{position:relative;padding:24px 20px;background:rgba(16,38,58,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;counter-increment:steps}.step:before{content:"0" counter(steps);font:600 2rem "Playfair Display",serif;color:rgba(216,181,109,.5)}.step:not(:last-child):after{content:"→";position:absolute;right:-17px;top:45%;z-index:2;color:var(--gold);font-size:1.3rem}.step h3{font-size:1rem;margin:12px 0 7px}.step p{font-size:.82rem;color:var(--muted);margin:0}.rule-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.chip{padding:8px 12px;border:1px solid rgba(216,181,109,.24);border-radius:8px;color:#d9e0e4;background:rgba(216,181,109,.05);font-size:.78rem}
+/* demo */.demo-shell{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;background:#0b1c2a;border:1px solid var(--line);border-radius:24px;padding:24px}.demo-input label{display:block;font-size:.78rem;color:var(--gold2);margin:0 0 10px}.demo-input textarea{width:100%;min-height:160px;background:#071522;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:15px;color:var(--ink);resize:vertical;outline:none}.demo-input textarea:focus{border-color:var(--gold)}.demo-input .btn{margin-top:13px}.result{border:1px solid rgba(118,201,189,.2);border-radius:15px;background:rgba(118,201,189,.045);padding:20px;min-height:240px}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.09)}.status{font-size:.7rem;color:var(--teal);border:1px solid rgba(118,201,189,.35);padding:5px 9px;border-radius:99px}.result h3{font:600 1.35rem "Playfair Display",serif;margin:15px 0 7px}.result p{font-size:.86rem;color:var(--muted);margin:0 0 13px}.result-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-item{padding:11px;background:rgba(255,255,255,.035);border-radius:9px;font-size:.78rem}.result-item span{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}.result-item b{color:#e7edf0}.demo-foot{margin-top:13px;color:#8295a2;font-size:.72rem}
+/* architecture */.architecture{padding:30px;background:linear-gradient(145deg,#102a3f,#0a1b2a);border:1px solid var(--line);border-radius:24px}.arch-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:stretch}.arch-node{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:13px;padding:18px 13px;text-align:center;position:relative}.arch-node:not(:last-child):after{content:"›";position:absolute;right:-13px;top:40%;font-size:1.4rem;color:var(--gold);z-index:2}.arch-node .n{font-size:.68rem;color:var(--gold);letter-spacing:.15em}.arch-node strong{display:block;margin:10px 0 5px;font-size:.9rem}.arch-node small{color:var(--muted);font-size:.72rem}.evidence-row{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.evidence{border:1px solid rgba(118,201,189,.2);background:rgba(118,201,189,.045);border-radius:12px;padding:17px}.evidence span{font-size:.65rem;color:var(--teal);letter-spacing:.15em}.evidence b{display:block;margin:5px 0;font-size:.9rem}.evidence p{font-size:.78rem;color:var(--muted);margin:0}
+/* stack */.stack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.stack-item{padding:19px 13px;text-align:center;border-radius:13px;background:#10263a;border:1px solid rgba(255,255,255,.08)}.stack-item b{display:block;color:var(--gold2);font-size:.9rem}.stack-item span{font-size:.72rem;color:var(--muted)}
+/* benchmark */.benchmark{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.bench{padding:23px;border-radius:16px;background:#10263a;border:1px solid rgba(216,181,109,.16)}.bench strong{font:600 2.4rem "Playfair Display",serif;color:var(--gold2);display:block}.bench span{display:block;color:#e3e9ec;font-weight:600;font-size:.85rem}.bench small{color:var(--muted);font-size:.72rem}.bar-wrap{height:5px;background:rgba(255,255,255,.09);border-radius:9px;margin-top:15px;overflow:hidden}.bar{height:100%;width:var(--w);background:linear-gradient(90deg,#a9874a,#e8d39d);border-radius:9px}.note{padding:16px 19px;border:1px solid rgba(216,181,109,.2);background:rgba(216,181,109,.055);border-radius:12px;color:#c4d0d6;font-size:.8rem;margin-top:20px}
+/* tables */.table-wrap{overflow-x:auto;border:1px solid rgba(255,255,255,.08);border-radius:16px}table{width:100%;border-collapse:collapse;min-width:620px;background:rgba(16,38,58,.55)}th,td{text-align:left;padding:15px 17px;border-bottom:1px solid rgba(255,255,255,.07);font-size:.82rem}th{color:var(--gold2);font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;background:rgba(216,181,109,.07)}td{color:#c5d0d7}tr:last-child td{border:0}td:first-child{color:#eef3f5;font-weight:600}
+/* impact */.impact-flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:22px 0}.impact-flow span{background:rgba(216,181,109,.08);border:1px solid var(--line);padding:10px 13px;border-radius:8px;font-size:.76rem;color:var(--gold2)}.impact-flow i{font-style:normal;color:var(--gold)}.quote-panel{padding:34px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(216,181,109,.11),rgba(16,38,58,.7));font:500 clamp(1.3rem,2.7vw,2rem)/1.35 "Playfair Display",serif;color:#f0e5ca}.quote-panel small{display:block;font:600 .68rem "DM Sans",sans-serif;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;margin-top:17px}
+/* research */.source-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.source{border-left:2px solid var(--gold);padding:4px 0 4px 16px}.source b{display:block;font-size:.95rem}.source p{font-size:.78rem;color:var(--muted);margin:5px 0 0}.capability-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cap{display:flex;gap:12px;align-items:flex-start;padding:15px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:12px}.check{color:var(--teal);font-weight:700}.cap b{display:block;font-size:.86rem}.cap span{color:var(--muted);font-size:.75rem}
+/* team/footer */.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.member{padding:22px;text-align:center;border:1px solid rgba(216,181,109,.18);border-radius:16px;background:rgba(16,38,58,.7)}.avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:linear-gradient(145deg,#e7cc8d,#8f6e39);color:#102030;font:600 1.2rem "Playfair Display",serif}.member b{display:block}.member span{font-size:.72rem;color:var(--muted)}.footer{padding:55px 0 25px;background:#06111b;border-top:1px solid var(--line)}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;padding-bottom:35px}.footer p{max-width:530px;color:var(--muted);font-size:.84rem}.footer-links{display:flex;gap:17px;flex-wrap:wrap;color:#bac6ce;font-size:.78rem}.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#718492;font-size:.72rem}
+.disclaimer{border:1px solid rgba(229,139,131,.25);background:rgba(229,139,131,.055);padding:18px;border-radius:12px;color:#d8c9c8;font-size:.8rem}.disclaimer b{color:#f0b4ad}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:950px){.nav-links{gap:12px;font-size:.72rem}.hero-grid{gap:25px}.grid-4,.team-grid{grid-template-columns:repeat(2,1fr)}.stack-grid{grid-template-columns:repeat(3,1fr)}.arch-flow{grid-template-columns:repeat(3,1fr)}.arch-node:after{display:none!important}.benchmark{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){.wrap{width:min(100% - 30px,600px)}.section{padding:76px 0}.nav{height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 25px 25px;background:#091927;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;font-size:.9rem}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{padding:126px 0 65px;min-height:auto}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(3rem,15vw,5rem)}.hero-visual{min-height:350px}.orb{width:290px}.fc1{right:0}.fc2{left:0}.hero-bottom{margin-top:30px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border:0}.grid-2,.grid-3{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.step:after{display:none}.demo-shell{grid-template-columns:1fr;padding:15px}.arch-flow{grid-template-columns:1fr 1fr}.evidence-row{grid-template-columns:1fr}.stack-grid{grid-template-columns:repeat(2,1fr)}.source-list{grid-template-columns:1fr}.capability-list{grid-template-columns:1fr}.footer-top{display:block}.footer-links{margin-top:20px}}
+@media(max-width:430px){.grid-4,.team-grid,.benchmark{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr}.arch-flow{grid-template-columns:1fr}.result-list{grid-template-columns:1fr}.metric strong{font-size:1.8rem}.card{padding:21px}.hero-visual{min-height:310px}.orb{width:245px}.float-card{font-size:.68rem;padding:10px}.fc1{top:3%}.fc2{bottom:3%}}
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap nav-inner">
+  <a class="brand" href="#home"><span class="brand-mark">S</span><span>SENTINELSIF<small>SAFETY INTELLIGENCE</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#challenge">Challenge</a><a href="#solution">Solution</a><a href="#technology">Technology</a><a href="#validation">Validation</a><a href="#impact">Impact</a><a href="#research">Research</a><a class="nav-cta" href="#team">Meet the Team</a>
+  </nav>
+ </div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div class="reveal">
+    <span class="pill"><span class="dot"></span> Smart Automation · Software</span>
+    <h1 class="serif">See the signal.<span>Prevent the silence.</span></h1>
+    <p class="hero-lead"><b class="gold">SentinelSIF</b> is an AI/NLP-assisted safety intelligence concept designed to detect, explain and connect Serious Injury and Fatality (SIF) precursors hidden inside unsafe-act, unsafe-condition and near-miss reports.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#solution">Explore the platform <span>↗</span></a><a class="btn btn-outline" href="#technology">View technical architecture</a></div>
+    <p class="hero-note">Evidence traceability · Deterministic SIF rules · Human approval</p>
+   </div>
+   <div class="hero-visual reveal">
+    <div class="orb"><div class="orb-core"><div class="shield">✦</div><strong>SentinelSIF</strong><small>Explainable safety intelligence</small></div></div>
+    <div class="float-card fc1"><b>10 SIF rules</b>Deterministic rule matching</div>
+    <div class="float-card fc2"><b>Human in control</b>HSE expert review</div>
+    <div class="float-card fc3"><b>Evidence-led</b>Traceable reason</div>
+   </div>
+  </div>
+  <div class="hero-bottom"><span><strong>PROBLEM STATEMENT</strong> — AI/NLP Engine to Detect SIF Precursors in Unsafe-Act/Unsafe-Condition and Near-Miss Reports</span><span><strong>TEAM</strong> TECH AURA</span><span><strong>DOMAIN</strong> Oil & Gas / HSE Safety</span></div>
+ </div>
+</section>
+
+<div class="metric-strip"><div class="wrap metrics">
+ <div class="metric"><strong>10</strong><span>Deterministic SIF rules in the proposed engine</span></div>
+ <div class="metric"><strong>85.7%</strong><span>Benchmark precision</span></div>
+ <div class="metric"><strong>75.0%</strong><span>Benchmark F1 score</span></div>
+ <div class="metric"><strong>96.0%</strong><span>Reviewer agreement</span></div>
+</div></div>
+
+<section class="section" id="challenge">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">01 / The challenge</span><h2>The warning signs are already there.<br><span class="gold">The connections are not.</span></h2><p>Near-misses, unsafe acts and unsafe conditions can reveal emerging SIF-related patterns. Yet critical signals are often distributed across separate reports, activities and sites, making it difficult for reviewers to connect them consistently.</p></div>
+  <div class="grid-3">
+   <article class="card reveal"><div class="iconbox">⌕</div><div class="card-tag">Fragmented information</div><h3>Scattered report signals</h3><p>Unsafe acts, unsafe conditions and near-misses contain valuable details, but the information is frequently recorded as unstructured text and is difficult to compare across reports and locations.</p></article>
+   <article class="card reveal"><div class="iconbox">⚠</div><div class="card-tag">High-potential exposure</div><h3>Critical precursors can be missed</h3><p>Potential fatal exposure may appear in a short narrative—for example, confined-space entry combined with inadequate gas testing. A single report may not show the wider recurring pattern.</p></article>
+   <article class="card reveal"><div class="iconbox">◎</div><div class="card-tag">Trend analysis</div><h3>From reporting to learning</h3><p>OISD requires trend analysis of near-misses, unsafe acts and unsafe conditions to identify emerging patterns. Review teams need evidence that is searchable, comparable and explainable.</p></article>
+  </div>
+  <div class="problem-callout reveal"><strong>Core problem:</strong> the signals exist in safety reports, but connecting recurring precursors across reports and sites takes time and can be inconsistent. SentinelSIF is designed to make those signals visible for human investigation.</div>
+ </div>
+</section>
+
+<section class="section" id="solution">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">02 / The SentinelSIF approach</span><h2>From raw report text to a <span class="gold">clear, justifiable flag.</span></h2><p>The proposed engine combines local AI-assisted extraction with deterministic SIF rules. It does not rely on a model making an unexplained safety decision: each flag is linked to extracted facts, a triggering rule and supporting source evidence.</p></div>
+  <div class="process">
+   <div class="step reveal"><h3>Receive the report</h3><p>Accept unsafe-act (UA), unsafe-condition (UC) and near-miss narratives, including CSV/XLSX-based report inputs.</p></div>
+   <div class="step reveal"><h3>Extract key facts</h3><p>LLM-assisted extraction identifies entities, activities, locations, hazards, exposure and existing controls.</p></div>
+   <div class="step reveal"><h3>Apply SIF rules</h3><p>A Python rule engine matches extracted facts against 10 deterministic SIF rules and identifies relevant precursor signals.</p></div>
+   <div class="step reveal"><h3>Review and connect</h3><p>Generate an explainable flag, connect similar reports and send the result for HSE expert review and approval.</p></div>
+  </div>
+  <div class="grid-2" style="margin-top:24px">
+   <article class="card reveal"><div class="card-tag">Explainable SIF flag</div><h3>Every flag has a reason</h3><p>The result can show the matched SIF rule, evidence phrase, contributing factors and a reason for the flag. Example: a report describing entry into a confined space without a gas test can be associated with confined-space exposure and potential toxic-atmosphere risk.</p><div class="rule-chips"><span class="chip">Confined Space</span><span class="chip">Hot Work</span><span class="chip">Working at Height</span><span class="chip">10 deterministic rules</span></div></article>
+   <article class="card reveal"><div class="card-tag">Cross-report pattern detection</div><h3>Connect recurring precursors</h3><p>Similar unsafe conditions can be connected across reports and sites. For example, inadequate ventilation or repeated inadequate gas testing can become a recurring precursor pattern for review, rather than remaining isolated text entries.</p><div class="rule-chips"><span class="chip">Report A · Site 1</span><span class="chip">Report B · Site 1</span><span class="chip">Report C · Site 2</span><span class="chip">Report D · Site 3</span></div></article>
+  </div>
+  <div class="section-head reveal" style="margin:58px 0 22px"><span class="eyebrow">Interactive concept preview</span><h2 style="font-size:2rem">Try an <span class="gold">explainable flag</span></h2><p>Enter a sample safety narrative to see how the concept could organize evidence. This front-end demonstration uses illustrative keyword logic only; it is not connected to the Qwen model or the prototype backend.</p></div>
+  <div class="demo-shell reveal">
+   <div class="demo-input"><label for="reportText">SAFETY REPORT TEXT</label><textarea id="reportText">Worker entered a confined space without adequate gas testing. Ventilation was not adequate before the activity began.</textarea><button class="btn btn-primary" id="analyseBtn">Analyse sample report ↗</button><div class="demo-foot">Illustrative UI interaction · Not an operational safety assessment</div></div>
+   <div class="result" aria-live="polite"><div class="result-head"><b>EXPLAINABLE SIF RESULT</b><span class="status" id="resultStatus">SAMPLE OUTPUT</span></div><h3 id="resultTitle">Confined Space — Review Flag</h3><p id="resultReason">Potential fatal exposure due to a toxic atmosphere when confined-space entry occurs without adequate gas testing.</p><div class="result-list"><div class="result-item"><span>Evidence</span><b id="resultEvidence">“without adequate gas testing”</b></div><div class="result-item"><span>Contributing factor</span><b id="resultFactor">Confined-space exposure</b></div><div class="result-item"><span>Matched rule</span><b id="resultRule">Confined Space Rule</b></div><div class="result-item"><span>Next step</span><b>HSE expert review</b></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="technology">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">03 / Technical architecture</span><h2>A modular engine with <span class="gold">human authority.</span></h2><p>SentinelSIF is structured as an end-to-end flow: unstructured safety report text enters the intelligence engine, extracted facts are checked against deterministic rules, recurring precursor patterns are connected, and an explainable result is presented to HSE reviewers.</p></div>
+  <div class="architecture reveal">
+   <div class="arch-flow">
+    <div class="arch-node"><span class="n">01 / INPUT</span><strong>Safety report</strong><small>Unstructured UA / UC / near-miss text</small></div>
+    <div class="arch-node"><span class="n">02 / EXTRACT</span><strong>Qwen3:4B + Ollama</strong><small>Hazard · Activity · Exposure · Controls</small></div>
+    <div class="arch-node"><span class="n">03 / DECIDE</span><strong>Python rule engine</strong><small>10 deterministic SIF rules</small></div>
+    <div class="arch-node"><span class="n">04 / CONNECT</span><strong>React Flow</strong><small>Recurring patterns across reports / sites</small></div>
+    <div class="arch-node"><span class="n">05 / REVIEW</span><strong>HSE expert approval</strong><small>Final decision with transparency</small></div>
+   </div>
+   <div class="evidence-row">
+    <div class="evidence"><span>EVIDENCE</span><b>“entered confined space without gas test”</b><p>Traceable phrase retained from the source report.</p></div>
+    <div class="evidence"><span>FACTOR</span><b>Confined-space exposure</b><p>Structured safety factor identified from report text.</p></div>
+    <div class="evidence"><span>REASON</span><b>Potential fatal exposure due to toxic atmosphere</b><p>Reason associated with the Confined Space SIF rule.</p></div>
+   </div>
+  </div>
+  <div class="section-head reveal" style="margin:55px 0 20px"><span class="eyebrow">Implementation stack</span><h2 style="font-size:2rem">Built from practical software components</h2></div>
+  <div class="stack-grid">
+   <div class="stack-item reveal"><b>React + TypeScript</b><span>HSE review interface</span></div>
+   <div class="stack-item reveal"><b>FastAPI + Python</b><span>API, preprocessing and SIF rules</span></div>
+   <div class="stack-item reveal"><b>Qwen3:4B + Ollama</b><span>Local AI-assisted extraction</span></div>
+   <div class="stack-item reveal"><b>React Flow</b><span>Precursor relationship visualization</span></div>
+   <div class="stack-item reveal"><b>JSON</b><span>Lightweight prototype persistence</span></div>
+  </div>
+  <div class="grid-2" style="margin-top:22px">
+   <div class="card reveal"><div class="card-tag">Technical design principle</div><h3>Evidence before conclusion</h3><p>Every flag should remain traceable to source evidence and the rule that triggered it. Extracted facts support the decision; the deterministic rule engine provides the rule authority.</p></div>
+   <div class="card reveal"><div class="card-tag">Working prototype context</div><h3>Prototype, not autonomous control</h3><p>The presentation describes a working prototype with a lightweight persistence layer and an HSE review interface. The final safety decision remains with an authorized human reviewer.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="validation">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">04 / Feasibility & viability</span><h2>Practical to build.<br><span class="gold">Designed to be reviewable.</span></h2><p>The concept uses mature software building blocks, existing reporting workflows and modular rules. The headline metrics below are from a fixed, team-labelled synthetic benchmark and should be read as prototype validation—not proof of real-world industrial performance.</p></div>
+  <div class="benchmark">
+   <div class="bench reveal"><strong>25</strong><span>Benchmark reports</span><small>Team-labelled synthetic dataset</small><div class="bar-wrap"><div class="bar" style="--w:25%"></div></div></div>
+   <div class="bench reveal"><strong>85.7%</strong><span>Precision</span><small>Correctness of positive flags</small><div class="bar-wrap"><div class="bar" style="--w:85.7%"></div></div></div>
+   <div class="bench reveal"><strong>75.0%</strong><span>F1 score</span><small>Balance of precision and recall</small><div class="bar-wrap"><div class="bar" style="--w:75%"></div></div></div>
+   <div class="bench reveal"><strong>96.0%</strong><span>Reviewer agreement</span><small>Agreement with human labels</small><div class="bar-wrap"><div class="bar" style="--w:96%"></div></div></div>
+  </div>
+  <div class="grid-2" style="margin-top:20px">
+   <div class="card reveal"><div class="card-tag">Additional validation metrics</div><h3>Recall and prioritization</h3><div style="display:flex;gap:30px;flex-wrap:wrap;margin-top:12px"><div><strong class="gold" style="font:600 2.2rem 'Playfair Display',serif">66.7%</strong><p>Recall — positive cases detected</p></div><div><strong class="gold" style="font:600 2.2rem 'Playfair Display',serif">44.4%</strong><p>Top-20% Recall</p></div></div><p style="margin-top:12px">The same preprocessing, extraction and rules path is used. Cases needing review or with insufficient data remain visible.</p></div>
+   <div class="card reveal"><div class="card-tag">Industry context cited in the deck</div><h3>Safety landscape indicators</h3><div class="grid-2" style="gap:12px;margin-top:12px"><div><strong class="gold" style="font:600 1.9rem 'Playfair Display',serif">2,393+</strong><p>MAH units across India</p></div><div><strong class="gold" style="font:600 1.9rem 'Playfair Display',serif">18,165</strong><p>Industry-context figure shown in the deck</p></div><div><strong class="gold" style="font:600 1.9rem 'Playfair Display',serif">72</strong><p>Major incidents · FY 2025–26</p></div><div><strong class="gold" style="font:600 1.9rem 'Playfair Display',serif">38</strong><p>Fatalities · FY 2025–26</p></div></div></div>
+  </div>
+  <div class="note"><b class="gold">Important data note:</b> The 25-report benchmark dataset is separate from the 34 reports currently displayed in the working prototype. The MAH figure covers chemical and petrochemical MAH units; the other figures are organization- or regulator-specific, not national totals. Fixed synthetic benchmark validation is complete as presented; real-world industrial/HSE validation is pending.</div>
+  <div class="section-head reveal" style="margin:58px 0 20px"><span class="eyebrow">Feasibility snapshot</span><h2 style="font-size:2rem">Why the concept is viable</h2></div>
+  <div class="grid-3">
+   <div class="card reveal"><div class="iconbox">◇</div><h3>No specialized hardware</h3><p>Software-only implementation using React, FastAPI, Python and local AI-assisted extraction.</p></div>
+   <div class="card reveal"><div class="iconbox">↻</div><h3>Modular rule updates</h3><p>Versioned, reviewable deterministic rules can evolve as safety requirements and domain knowledge develop.</p></div>
+   <div class="card reveal"><div class="iconbox">⇄</div><h3>Fits existing workflow</h3><p>Uses UA / UC and near-miss reports already produced by safety reporting processes, with CSV / XLSX input.</p></div>
+  </div>
+  <div class="section-head reveal" style="margin:58px 0 20px"><span class="eyebrow">Risk → mitigation</span><h2 style="font-size:2rem">Trust is designed into the workflow</h2></div>
+  <div class="table-wrap reveal"><table><thead><tr><th>Risk / challenge</th><th>Mitigation in the proposed approach</th></tr></thead><tbody>
+   <tr><td>Varied / unstructured language</td><td>AI extraction with heuristic fallback.</td></tr>
+   <tr><td>Limited labelled data</td><td>Synthetic benchmark validation plus human review.</td></tr>
+   <tr><td>AI trust / false outputs</td><td>Deterministic rule authority and an evidence trail.</td></tr>
+   <tr><td>Untrusted report input</td><td>Treat imported report text strictly as data.</td></tr>
+   <tr><td>Safety-decision risk</td><td>Human review and approval are required; no autonomous safety decision.</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="section" id="impact">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">05 / Impact & benefits</span><h2>Move from counting incidents<br>to <span class="gold">catching precursors.</span></h2><p>SentinelSIF aims to turn scattered safety narratives into structured, searchable signals that support evidence-backed prioritization, recurring-pattern visibility and better-informed human investigation.</p></div>
+  <div class="grid-2">
+   <div class="card reveal"><div class="card-tag">ONGC FY 2023–24 · figures shown in the presentation</div><h3>Why precursor visibility matters</h3><div class="grid-2" style="margin-top:17px;gap:15px"><div><strong class="gold" style="font:600 2.3rem 'Playfair Display',serif">136</strong><p>High-potential near misses</p></div><div><strong class="gold" style="font:600 2.3rem 'Playfair Display',serif">72</strong><p>Major incidents</p></div><div><strong class="gold" style="font:600 2.3rem 'Playfair Display',serif">36%</strong><p>Non-adherence to SOPs</p></div></div></div>
+   <div class="card reveal"><div class="card-tag">PNGRB-regulated downstream oil & gas</div><h3>Contributing factors cited</h3><div style="display:flex;gap:25px;flex-wrap:wrap;margin:17px 0"><div><strong class="gold" style="font:600 2.2rem 'Playfair Display',serif">2,154</strong><p>Unsafe acts</p></div><div><strong class="gold" style="font:600 2.2rem 'Playfair Display',serif">3,298</strong><p>Unsafe conditions</p></div></div><p>Period shown: FY 2020–21 → FY 2025–26. The deck also references PNGRB H1 FY 2024–25.</p></div>
+  </div>
+  <div class="section-head reveal" style="margin:52px 0 15px"><span class="eyebrow">Impact chain</span><h2 style="font-size:2rem">How a report can become action</h2></div>
+  <div class="impact-flow reveal"><span>01 · Reports</span><i>→</i><span>02 · SIF triage</span><i>→</i><span>03 · Patterns</span><i>→</i><span>04 · Review</span><i>→</i><span>05 · Action</span></div>
+  <div class="grid-3">
+   <div class="card reveal"><div class="card-tag">01 / Visibility</div><h3>More warning signals become searchable</h3><p>Report text is converted into structured safety factors, helping reviewers identify potential fatal-risk precursors earlier.</p></div>
+   <div class="card reveal"><div class="card-tag">02 / Investigation</div><h3>Recurring combinations become visible</h3><p>Similar precursor combinations across reports and sites can be surfaced, with evidence to support human investigation.</p></div>
+   <div class="card reveal"><div class="card-tag">03 / Learning</div><h3>Corrective action becomes informed</h3><p>Evidence can support corrective-action planning, toolbox-talk preparation and reusable safety learning.</p></div>
+  </div>
+  <div class="section-head reveal" style="margin:52px 0 20px"><span class="eyebrow">Who benefits</span><h2 style="font-size:2rem">One evidence trail. Multiple teams.</h2></div>
+  <div class="grid-3">
+   <div class="card reveal"><h3>HSE reviewers</h3><p>Evidence-backed report prioritization and recurring precursor visibility to focus attention on potential SIF signals.</p></div>
+   <div class="card reveal"><h3>Site supervisors</h3><p>Recurring precursor visibility for field briefings, corrective actions and toolbox-talk preparation.</p></div>
+   <div class="card reveal"><h3>Safety directors</h3><p>Cross-site and activity-level patterns that can support a broader view of control gaps.</p></div>
+  </div>
+  <div class="quote-panel reveal" style="margin-top:28px">“Safety reports already contain warning signals. The challenge is turning scattered signals into actionable patterns.”<small>SentinelSIF · Team Aura</small></div>
+  <div class="disclaimer reveal" style="margin-top:22px"><b>Important boundary:</b> SentinelSIF does not predict accidents. It identifies and prioritizes precursor signals for human investigation. It is a decision-support concept, not an autonomous safety authority.</div>
+ </div>
+</section>
+
+<section class="section" id="research">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">06 / Research & validation</span><h2>Grounded in safety practice.<br><span class="gold">Built for extended validation.</span></h2><p>The presentation positions SentinelSIF against established safety and regulatory context, with the intention of extending validation beyond the initial synthetic benchmark and prototype demonstrations.</p></div>
+  <div class="section-head reveal" style="margin-bottom:20px"><span class="eyebrow">Domain basis</span><h2 style="font-size:2rem">Frameworks and reference context</h2></div>
+  <div class="source-list">
+   <div class="source reveal"><b>DEKRA SIF Potential Framework</b><p>Domain grounding for recognizing SIF potential beyond simple injury severity.</p></div>
+   <div class="source reveal"><b>Hallowell Energy-Barrier Matrix</b><p>Energy barriers and precursor logic as a lens for safety analysis.</p></div>
+   <div class="source reveal"><b>IOGP Life-Saving Rules</b><p>Safety-rule tagging and recognizable control themes.</p></div>
+   <div class="source reveal"><b>OISD</b><p>Incident and near-miss reporting, together with trend analysis.</p></div>
+   <div class="source reveal"><b>PNGRB</b><p>Incident reporting, investigation and safety statistics in the downstream oil and gas context.</p></div>
+   <div class="source reveal"><b>ONGC</b><p>FY 2023–24 safety reporting data referenced in the presentation.</p></div>
+  </div>
+  <div class="section-head reveal" style="margin:55px 0 20px"><span class="eyebrow">Prototype capabilities</span><h2 style="font-size:2rem">What the platform is designed to support</h2></div>
+  <div class="capability-list">
+   <div class="cap reveal"><span class="check">✓</span><div><b>25-report team-labelled synthetic benchmark</b><span>Fixed benchmark dataset for the reported validation results.</span></div></div>
+   <div class="cap reveal"><span class="check">✓</span><div><b>CSV / XLSX ingestion</b><span>Import structured files containing safety-report narratives.</span></div></div>
+   <div class="cap reveal"><span class="check">✓</span><div><b>Site / activity ranking</b><span>Prioritization views for comparing sites and activity groups.</span></div></div>
+   <div class="cap reveal"><span class="check">✓</span><div><b>Evidence volume, SIF signals and unique sites</b><span>Summarized indicators to help reviewers understand report patterns.</span></div></div>
+   <div class="cap reveal"><span class="check">✓</span><div><b>Corrective actions</b><span>Owner, priority, due date and status fields for follow-through.</span></div></div>
+   <div class="cap reveal"><span class="check">✓</span><div><b>Low-confidence safety handling</b><span>Needs-review and insufficient-data cases remain visible rather than being hidden.</span></div></div>
+  </div>
+  <div class="note reveal"><b class="gold">Validation status:</b> Precision 85.7%, F1 75.0% and reviewer agreement 96.0% are the headline results shown in the deck. Recall is 66.7% and Top-20% Recall is 44.4%. These results are from a 25-report team-labelled synthetic benchmark. They represent prototype capability only; real-world industrial/HSE validation is pending.</div>
+ </div>
+</section>
+
+<section class="section" id="team">
+ <div class="wrap">
+  <div class="section-head reveal"><span class="eyebrow">The people behind the idea</span><h2>Team <span class="gold">TECH AURA</span></h2><p>Building a more explainable way to identify and connect serious-injury and fatality precursors in safety reports.</p></div>
+  <div class="team-grid">
+   <div class="member reveal"><div class="avatar">SE</div><b>Sharumathi E</b><span>Team Member</span></div>
+   <div class="member reveal"><div class="avatar">S</div><b>Santhiya</b><span>Team Member</span></div>
+   <div class="member reveal"><div class="avatar">S</div><b>Saranya</b><span>Team Member</span></div>
+   <div class="member reveal"><div class="avatar">SH</div><b>Sri Hari</b><span>Team Member</span></div>
+  </div>
+  <div class="grid-2" style="margin-top:24px">
+   <div class="card reveal"><div class="card-tag">Project identity</div><h3>SentinelSIF</h3><p><b class="gold">Theme:</b> Smart Automation<br><b class="gold">PS Category:</b> Software<br><b class="gold">Problem statement:</b> AI/NLP Engine to Detect SIF Precursors in Unsafe-Act/Unsafe-Condition and Near-Miss Reports.</p></div>
+   <div class="card reveal"><div class="card-tag">Our guiding principle</div><h3>Explainable. Traceable. Human-reviewed.</h3><p>SentinelSIF is intended to help safety professionals see relationships across reports without replacing their experience, judgement or approval authority.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="wrap">
+  <div class="footer-top">
+   <div><a class="brand" href="#home"><span class="brand-mark">S</span><span>SENTINELSIF<small>SAFETY INTELLIGENCE</small></span></a><p>Turning scattered safety-report signals into explainable precursor intelligence for human investigation. Developed as a Smart Automation software concept by Team TECH AURA.</p></div>
+   <div class="footer-links"><a href="#challenge">Challenge</a><a href="#solution">Approach</a><a href="#technology">Architecture</a><a href="#validation">Validation</a><a href="#impact">Impact</a><a href="#research">Research</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 SentinelSIF · Team TECH AURA</span><span>Prototype concept · Human approval required · No autonomous safety decisions</span></div>
+ </div>
+</footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.getElementById('analyseBtn').addEventListener('click',()=>{
+ const t=document.getElementById('reportText').value.toLowerCase();
+ let title='Safety precursor — HSE review',reason='The narrative should be reviewed by an HSE expert to identify relevant hazards, exposure and controls.',evidence='Report narrative requires review',factor='Needs human assessment',rule='Rule match not determined';
+ if(t.includes('confined')||t.includes('gas test')||t.includes('gas testing')){
+  title='Confined Space — Review Flag';reason='Potential fatal exposure due to a toxic atmosphere when confined-space entry occurs without adequate gas testing.';evidence=t.includes('gas test')?'“gas testing / gas test”':'“confined space”';factor='Confined-space exposure';rule='Confined Space Rule';
+ }else if(t.includes('height')||t.includes('scaffold')||t.includes('ladder')){
+  title='Working at Height — Review Flag';reason='The report mentions work-at-height conditions. Verify fall-prevention controls, access arrangements and exposure with an HSE reviewer.';evidence='“working at height / access”';factor='Fall exposure';rule='Working at Height Rule';
+ }else if(t.includes('hot work')||t.includes('welding')||t.includes('spark')){
+  title='Hot Work — Review Flag';reason='The report mentions hot-work activity. Verify authorization, isolation, atmosphere testing and fire-prevention controls with an HSE reviewer.';evidence='“hot work / welding activity”';factor='Ignition / fire exposure';rule='Hot Work Rule';
+ }
+ document.getElementById('resultTitle').textContent=title;
+ document.getElementById('resultReason').textContent=reason;
+ document.getElementById('resultEvidence').textContent=evidence;
+ document.getElementById('resultFactor').textContent=factor;
+ document.getElementById('resultRule').textContent=rule;
+ document.getElementById('resultStatus').textContent='ILLUSTRATIVE OUTPUT';
+});
+</script>
+</body>
+</html>
